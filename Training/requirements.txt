@@ -1,0 +1,13 @@
+torch>=2.6
+numpy
+PyYAML
+gymnasium
+isaaclab==28.0.0
+isaaclab-newton==9.1.4
+isaaclab-tasks==25.2.0
+isaaclab-visualizers==2.1.0
+usd-exchange==3.0.1
+newton==1.6.1
+warp-lang==1.17.0
+pyglet
+wandb
