@@ -1,0 +1,61 @@
+velocity_command:
+  enabled: true
+  vx_min: -1.8
+  vx_max: 1.8
+  vy_min: -0.8
+  vy_max: 0.8
+  yaw_min: -0.8
+  yaw_max: 0.8
+joystick_speed_scale:
+  initial: 0.06
+  min: 0.03
+  max: 0.2
+  step: 0.01
+policy_deployment:
+  command_gain: 1.0
+  command_vx_abs_max: 0.0
+  command_vy_abs_max: 0.0
+  command_yaw_abs_max: 0.0
+  action_clip_abs: 2.8
+  hip_action_clip_abs: 1.6
+  hip_action_scale: 0.3
+  action_smoothing: 0.2
+  action_delta_limit_abs: 0.15
+  policy_entry_ramp_seconds: 2.0
+  estimated_pd_torque_limit: 100.0
+  estimated_pd_torque_limits:
+    BL_hip_joint: 100.0
+    BR_hip_joint: 100.0
+    FL_hip_joint: 100.0
+    FR_hip_joint: 100.0
+    BL_thigh_joint: 100.0
+    BR_thigh_joint: 100.0
+    FL_thigh_joint: 100.0
+    FR_thigh_joint: 100.0
+    BL_calf_joint: 100.0
+    BR_calf_joint: 100.0
+    FL_calf_joint: 100.0
+    FR_calf_joint: 100.0
+joint_position:
+  enabled: true
+joint_rate:
+  enabled: true
+mit_parameters:
+  enabled: true
+  startup_pd_torque_limit: 100.0
+  sit_pd_torque_limit: 100.0
+  stand_pd_torque_limit: 100.0
+  hold_pd_torque_limit: 100.0
+  leveling_pd_torque_limit: 100.0
+  p_min: -12.566370614359172
+  p_max: 12.566370614359172
+  v_min: -15.0
+  v_max: 15.0
+  kp_min: 0.0
+  kp_max: 700.0
+  kd_min: 0.0
+  kd_max: 10.0
+  tau_ff_min: -50.0
+  tau_ff_max: 50.0
+telemetry:
+  compact_only: true

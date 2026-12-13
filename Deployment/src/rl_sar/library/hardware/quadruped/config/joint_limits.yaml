@@ -1,0 +1,73 @@
+joint_limits:
+  FL_hip_joint:
+    min: -0.7
+    max: 0.7
+    policy_min: -0.5
+    policy_max: 0.5
+    dq_max_per_step: 0.04
+  FR_hip_joint:
+    min: -0.7
+    max: 0.7
+    policy_min: -0.5
+    policy_max: 0.5
+    dq_max_per_step: 0.04
+  BL_hip_joint:
+    min: -0.7
+    max: 0.7
+    policy_min: -0.5
+    policy_max: 0.5
+    dq_max_per_step: 0.04
+  BR_hip_joint:
+    min: -0.7
+    max: 0.7
+    policy_min: -0.5
+    policy_max: 0.5
+    dq_max_per_step: 0.04
+  FL_thigh_joint:
+    min: -2.0
+    max: 2.0
+    policy_min: -1.68
+    policy_max: 1.68
+    dq_max_per_step: 0.08
+  FR_thigh_joint:
+    min: -2.0
+    max: 2.0
+    policy_min: -1.68
+    policy_max: 1.68
+    dq_max_per_step: 0.08
+  BL_thigh_joint:
+    min: -2.0
+    max: 2.0
+    policy_min: -1.68
+    policy_max: 1.68
+    dq_max_per_step: 0.08
+  BR_thigh_joint:
+    min: -2.0
+    max: 2.0
+    policy_min: -1.68
+    policy_max: 1.68
+    dq_max_per_step: 0.08
+  FL_calf_joint:
+    min: 0.0
+    max: 1.36
+    policy_min: -2.0
+    policy_max: 2.0
+    dq_max_per_step: 0.08
+  FR_calf_joint:
+    min: -1.36
+    max: 0.0
+    policy_min: -2.0
+    policy_max: 2.0
+    dq_max_per_step: 0.08
+  BL_calf_joint:
+    min: 0.0
+    max: 1.36
+    policy_min: -2.0
+    policy_max: 2.0
+    dq_max_per_step: 0.08
+  BR_calf_joint:
+    min: -1.36
+    max: 0.0
+    policy_min: -2.0
+    policy_max: 2.0
+    dq_max_per_step: 0.08

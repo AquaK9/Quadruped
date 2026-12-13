@@ -1,0 +1,146 @@
+motor:
+  model: rs-04
+  use_official_mit_ranges: true
+  command_encoding: official
+  phase_command_encoding:
+    startup: official
+    hold: official
+    policy: official
+    leveling: official
+legacy_command_protocol:
+  use_float_to_uint: true
+  p_min: -12.5
+  p_max: 12.5
+  v_min: -30.0
+  v_max: 30.0
+  kp_min: 0.0
+  kp_max: 500.0
+  kd_min: 0.0
+  kd_max: 5.0
+  tau_min: -12.0
+  tau_max: 12.0
+mit_protocol:
+  comm_type_mit_control: 1
+  comm_type_feedback: 2
+  comm_type_enable: 3
+  comm_type_stop: 4
+  comm_type_set_zero: 6
+  comm_type_save_parameters: 22
+  comm_type_active_feedback: 24
+  master_id: 253
+  p_min: -12.566370614359172
+  p_max: 12.566370614359172
+  v_min: -15.0
+  v_max: 15.0
+  kp_min: 0.0
+  kp_max: 5000.0
+  kd_min: 0.0
+  kd_max: 100.0
+  tau_min: -120.0
+  tau_max: 120.0
+startup:
+  standup_seconds: 3.0
+communication:
+  batch_writes: false
+  group_flush: true
+  frame_gap_s: 0.001
+gains:
+  startup:
+    hip:
+      kp: 80.0
+      kd: 4.0
+    thigh:
+      kp: 130.0
+      kd: 4.0
+    calf:
+      kp: 130.0
+      kd: 4.0
+  hold:
+    hip:
+      kp: 80.0
+      kd: 4.0
+    thigh:
+      kp: 130.0
+      kd: 4.0
+    calf:
+      kp: 130.0
+      kd: 4.0
+  policy:
+    hip:
+      kp: 80.0
+      kd: 5.0
+    thigh:
+      kp: 110.0
+      kd: 6.5
+    calf:
+      kp: 110.0
+      kd: 6.5
+    joints:
+      BL_hip_joint:
+        kp: 80.0
+        kd: 5.0
+      BR_hip_joint:
+        kp: 80.0
+        kd: 5.0
+      FL_hip_joint:
+        kp: 80.0
+        kd: 5.0
+      FR_hip_joint:
+        kp: 80.0
+        kd: 5.0
+      BL_thigh_joint:
+        kp: 130.0
+        kd: 8.0
+      BR_thigh_joint:
+        kp: 130.0
+        kd: 8.0
+      FL_thigh_joint:
+        kp: 110.0
+        kd: 6.5
+      FR_thigh_joint:
+        kp: 110.0
+        kd: 6.5
+      BL_calf_joint:
+        kp: 130.0
+        kd: 8.0
+      BR_calf_joint:
+        kp: 130.0
+        kd: 8.0
+      FL_calf_joint:
+        kp: 110.0
+        kd: 6.5
+      FR_calf_joint:
+        kp: 110.0
+        kd: 6.5
+  leveling:
+    hip:
+      kp: 80.0
+      kd: 2.0
+    thigh:
+      kp: 80.0
+      kd: 2.0
+    calf:
+      kp: 80.0
+      kd: 2.0
+feedforward:
+  tau_ff: 0.0
+  v_des: 0.0
+pose_support:
+  enabled: true
+  policy_scale: 1.0
+  stand_joint_tau_ff:
+    BL_hip_joint: -1.3
+    BR_hip_joint: 6.7
+    FL_hip_joint: -1.83
+    FR_hip_joint: -4.35
+    BL_thigh_joint: 12.0
+    BR_thigh_joint: -12.0
+    FL_thigh_joint: 7.82
+    FR_thigh_joint: -12.0
+    BL_calf_joint: -12.0
+    BR_calf_joint: 12.0
+    FL_calf_joint: -8.0
+    FR_calf_joint: 12.0
+virtual_joint_stop:
+  enabled: true
+  max_preload_nm: 50.0

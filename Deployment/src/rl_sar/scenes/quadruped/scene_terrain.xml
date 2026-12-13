@@ -1,0 +1,87 @@
+<mujoco model="quadruped_terrain">
+  <include file="../../../rl_sar_zoo/quadruped_description/mjcf/scene.xml"/>
+  <compiler meshdir="../../../rl_sar_zoo/quadruped_description/mjcf/meshes_collision"/>
+  <worldbody>
+    
+    <geom name="stair_0" type="box" pos="2.200 0 0.025" size="0.2 1.0 0.025" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="stair_1" type="box" pos="2.600 0 0.050" size="0.2 1.0 0.050" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="stair_2" type="box" pos="3.000 0 0.075" size="0.2 1.0 0.075" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="stair_3" type="box" pos="3.400 0 0.100" size="0.2 1.0 0.100" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="stair_4" type="box" pos="3.800 0 0.100" size="0.2 1.0 0.100" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="stair_5" type="box" pos="4.200 0 0.075" size="0.2 1.0 0.075" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="stair_6" type="box" pos="4.600 0 0.050" size="0.2 1.0 0.050" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="stair_7" type="box" pos="5.000 0 0.025" size="0.2 1.0 0.025" rgba="0.48 0.53 0.60 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_0_0" type="box" pos="1.200 -2.100 0.0075" size="0.175 0.175 0.0075" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_0_1" type="box" pos="1.200 -2.450 0.0281" size="0.175 0.175 0.0281" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_0_2" type="box" pos="1.200 -2.800 0.0244" size="0.175 0.175 0.0244" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_0_3" type="box" pos="1.200 -3.150 0.0206" size="0.175 0.175 0.0206" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_0_4" type="box" pos="1.200 -3.500 0.0169" size="0.175 0.175 0.0169" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_0_5" type="box" pos="1.200 -3.850 0.0131" size="0.175 0.175 0.0131" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_1_0" type="box" pos="1.550 -2.100 0.0206" size="0.175 0.175 0.0206" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_1_1" type="box" pos="1.550 -2.450 0.0169" size="0.175 0.175 0.0169" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_1_2" type="box" pos="1.550 -2.800 0.0131" size="0.175 0.175 0.0131" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_1_3" type="box" pos="1.550 -3.150 0.0094" size="0.175 0.175 0.0094" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_1_4" type="box" pos="1.550 -3.500 0.0300" size="0.175 0.175 0.0300" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_1_5" type="box" pos="1.550 -3.850 0.0262" size="0.175 0.175 0.0262" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_2_0" type="box" pos="1.900 -2.100 0.0094" size="0.175 0.175 0.0094" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_2_1" type="box" pos="1.900 -2.450 0.0300" size="0.175 0.175 0.0300" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_2_2" type="box" pos="1.900 -2.800 0.0262" size="0.175 0.175 0.0262" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_2_3" type="box" pos="1.900 -3.150 0.0225" size="0.175 0.175 0.0225" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_2_4" type="box" pos="1.900 -3.500 0.0188" size="0.175 0.175 0.0188" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_2_5" type="box" pos="1.900 -3.850 0.0150" size="0.175 0.175 0.0150" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_3_0" type="box" pos="2.250 -2.100 0.0225" size="0.175 0.175 0.0225" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_3_1" type="box" pos="2.250 -2.450 0.0188" size="0.175 0.175 0.0188" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_3_2" type="box" pos="2.250 -2.800 0.0150" size="0.175 0.175 0.0150" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_3_3" type="box" pos="2.250 -3.150 0.0112" size="0.175 0.175 0.0112" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_3_4" type="box" pos="2.250 -3.500 0.0075" size="0.175 0.175 0.0075" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_3_5" type="box" pos="2.250 -3.850 0.0281" size="0.175 0.175 0.0281" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_4_0" type="box" pos="2.600 -2.100 0.0112" size="0.175 0.175 0.0112" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_4_1" type="box" pos="2.600 -2.450 0.0075" size="0.175 0.175 0.0075" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_4_2" type="box" pos="2.600 -2.800 0.0281" size="0.175 0.175 0.0281" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_4_3" type="box" pos="2.600 -3.150 0.0244" size="0.175 0.175 0.0244" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_4_4" type="box" pos="2.600 -3.500 0.0206" size="0.175 0.175 0.0206" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_4_5" type="box" pos="2.600 -3.850 0.0169" size="0.175 0.175 0.0169" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_5_0" type="box" pos="2.950 -2.100 0.0244" size="0.175 0.175 0.0244" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_5_1" type="box" pos="2.950 -2.450 0.0206" size="0.175 0.175 0.0206" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_5_2" type="box" pos="2.950 -2.800 0.0169" size="0.175 0.175 0.0169" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_5_3" type="box" pos="2.950 -3.150 0.0131" size="0.175 0.175 0.0131" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_5_4" type="box" pos="2.950 -3.500 0.0094" size="0.175 0.175 0.0094" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_5_5" type="box" pos="2.950 -3.850 0.0300" size="0.175 0.175 0.0300" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_6_0" type="box" pos="3.300 -2.100 0.0131" size="0.175 0.175 0.0131" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_6_1" type="box" pos="3.300 -2.450 0.0094" size="0.175 0.175 0.0094" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_6_2" type="box" pos="3.300 -2.800 0.0300" size="0.175 0.175 0.0300" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_6_3" type="box" pos="3.300 -3.150 0.0262" size="0.175 0.175 0.0262" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_6_4" type="box" pos="3.300 -3.500 0.0225" size="0.175 0.175 0.0225" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_6_5" type="box" pos="3.300 -3.850 0.0188" size="0.175 0.175 0.0188" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_7_0" type="box" pos="3.650 -2.100 0.0262" size="0.175 0.175 0.0262" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_7_1" type="box" pos="3.650 -2.450 0.0225" size="0.175 0.175 0.0225" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_7_2" type="box" pos="3.650 -2.800 0.0188" size="0.175 0.175 0.0188" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_7_3" type="box" pos="3.650 -3.150 0.0150" size="0.175 0.175 0.0150" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_7_4" type="box" pos="3.650 -3.500 0.0112" size="0.175 0.175 0.0112" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_7_5" type="box" pos="3.650 -3.850 0.0075" size="0.175 0.175 0.0075" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_8_0" type="box" pos="4.000 -2.100 0.0150" size="0.175 0.175 0.0150" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_8_1" type="box" pos="4.000 -2.450 0.0112" size="0.175 0.175 0.0112" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_8_2" type="box" pos="4.000 -2.800 0.0075" size="0.175 0.175 0.0075" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_8_3" type="box" pos="4.000 -3.150 0.0281" size="0.175 0.175 0.0281" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_8_4" type="box" pos="4.000 -3.500 0.0244" size="0.175 0.175 0.0244" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_8_5" type="box" pos="4.000 -3.850 0.0206" size="0.175 0.175 0.0206" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_9_0" type="box" pos="4.350 -2.100 0.0281" size="0.175 0.175 0.0281" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_9_1" type="box" pos="4.350 -2.450 0.0244" size="0.175 0.175 0.0244" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_9_2" type="box" pos="4.350 -2.800 0.0206" size="0.175 0.175 0.0206" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_9_3" type="box" pos="4.350 -3.150 0.0169" size="0.175 0.175 0.0169" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_9_4" type="box" pos="4.350 -3.500 0.0131" size="0.175 0.175 0.0131" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_9_5" type="box" pos="4.350 -3.850 0.0094" size="0.175 0.175 0.0094" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_10_0" type="box" pos="4.700 -2.100 0.0169" size="0.175 0.175 0.0169" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_10_1" type="box" pos="4.700 -2.450 0.0131" size="0.175 0.175 0.0131" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_10_2" type="box" pos="4.700 -2.800 0.0094" size="0.175 0.175 0.0094" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_10_3" type="box" pos="4.700 -3.150 0.0300" size="0.175 0.175 0.0300" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_10_4" type="box" pos="4.700 -3.500 0.0262" size="0.175 0.175 0.0262" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_10_5" type="box" pos="4.700 -3.850 0.0225" size="0.175 0.175 0.0225" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_11_0" type="box" pos="5.050 -2.100 0.0300" size="0.175 0.175 0.0300" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_11_1" type="box" pos="5.050 -2.450 0.0262" size="0.175 0.175 0.0262" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_11_2" type="box" pos="5.050 -2.800 0.0225" size="0.175 0.175 0.0225" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_11_3" type="box" pos="5.050 -3.150 0.0188" size="0.175 0.175 0.0188" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_11_4" type="box" pos="5.050 -3.500 0.0150" size="0.175 0.175 0.0150" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+    <geom name="uneven_11_5" type="box" pos="5.050 -3.850 0.0112" size="0.175 0.175 0.0112" rgba="0.43 0.49 0.35 1" friction="1.5 0.05 0.005"/>
+  </worldbody>
+</mujoco>

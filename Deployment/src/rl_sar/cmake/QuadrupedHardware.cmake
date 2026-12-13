@@ -1,0 +1,31 @@
+
+add_library(quadruped_xsens_udp library/hardware/quadruped/xsens_mti630.cpp)
+target_include_directories(quadruped_xsens_udp PUBLIC library/hardware/quadruped)
+add_library(quadruped_robstride_protocol library/hardware/quadruped/robstride_protocol.cpp)
+target_include_directories(quadruped_robstride_protocol PUBLIC library/hardware/quadruped)
+add_library(quadruped_robstride_can library/hardware/quadruped/robstride_can.cpp)
+target_link_libraries(quadruped_robstride_can PUBLIC quadruped_robstride_protocol)
+add_library(quadruped_hardware_readonly library/hardware/quadruped/quadruped_hardware_adapter.cpp)
+target_include_directories(quadruped_hardware_readonly PUBLIC library/core/quadruped)
+target_link_libraries(quadruped_hardware_readonly PUBLIC quadruped_xsens_udp quadruped_robstride_can)
+add_executable(test_xsens_mti630 library/hardware/quadruped/test_xsens_mti630.cpp)
+target_link_libraries(test_xsens_mti630 PRIVATE quadruped_xsens_udp Threads::Threads)
+add_executable(test_xsens_class library/hardware/quadruped/test_xsens_class.cpp)
+target_link_libraries(test_xsens_class PRIVATE quadruped_xsens_udp)
+add_executable(test_quadruped_hardware library/hardware/quadruped/test_quadruped_hardware.cpp)
+target_link_libraries(test_quadruped_hardware PRIVATE quadruped_hardware_readonly)
+add_executable(test_robstride_protocol library/hardware/quadruped/test_robstride_protocol.cpp)
+target_link_libraries(test_robstride_protocol PRIVATE quadruped_robstride_protocol)
+add_executable(test_robstride_can library/hardware/quadruped/test_robstride_can.cpp)
+target_link_libraries(test_robstride_can PRIVATE quadruped_hardware_readonly)
+add_executable(diagnose_robstride_can library/hardware/quadruped/diagnose_robstride_can.cpp)
+target_link_libraries(diagnose_robstride_can PRIVATE
+    quadruped_robstride_can
+    quadruped_xsens_udp
+    Threads::Threads
+)
+enable_testing()
+add_test(NAME quadruped_xsens_udp_contract COMMAND test_xsens_class)
+add_test(NAME quadruped_hardware_readonly_contract COMMAND test_quadruped_hardware)
+add_test(NAME quadruped_robstride_protocol_contract COMMAND test_robstride_protocol)
+add_test(NAME quadruped_robstride_can_contract COMMAND test_robstride_can)

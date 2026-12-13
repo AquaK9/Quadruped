@@ -1,0 +1,18 @@
+can_routing:
+  buses:
+    can0: can0
+    can1: can1
+    can2: can2
+  joint_can_bus:
+    BL_hip_joint: can1
+    BR_hip_joint: can1
+    FL_hip_joint: can1
+    FR_hip_joint: can1
+    BL_thigh_joint: can2
+    FL_thigh_joint: can2
+    BL_calf_joint: can2
+    FL_calf_joint: can2
+    BR_thigh_joint: can0
+    FR_thigh_joint: can0
+    BR_calf_joint: can0
+    FR_calf_joint: can0

@@ -1,0 +1,13 @@
+motor_directions:
+  FR_hip_joint: -1
+  FR_thigh_joint: -1
+  FR_calf_joint: 1
+  FL_hip_joint: -1
+  FL_thigh_joint: -1
+  FL_calf_joint: 1
+  BR_hip_joint: -1
+  BR_thigh_joint: -1
+  BR_calf_joint: 1
+  BL_hip_joint: -1
+  BL_thigh_joint: -1
+  BL_calf_joint: 1
