@@ -4,23 +4,18 @@ Research and development of quadrupedal robots using reinforcement learning, loc
 
 ## Locomotion Demonstrations
 
-### Sim-to-Real Locomotion
-
-Comparison of simulated locomotion in NVIDIA Isaac Sim and real-world quadruped locomotion on outdoor terrain.
-
-
-https://github.com/user-attachments/assets/50fe3b7a-b3c1-4708-8c7c-2fc6e2124c2b
-
-
 ### Sim-to-Sim-to-Real Validation
 
 Locomotion validation across NVIDIA Isaac Sim, MuJoCo and physical quadruped hardware.
 
+https://github.com/user-attachments/assets/c5299d5d-77a5-48f1-a0bb-5df32b2e11a6
 
 
-https://github.com/user-attachments/assets/ab6af3b0-752f-4752-af1f-16e6be75d1b8
+### Sim-to-Real Locomotion
 
+Comparison of simulated locomotion in NVIDIA Isaac Sim and real-world quadruped locomotion on outdoor terrain.
 
+https://github.com/user-attachments/assets/1d9fd0b5-a538-4acf-b20b-802e11b23922
 
 ## Repository Structure
 
