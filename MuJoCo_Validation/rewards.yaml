@@ -1,0 +1,76 @@
+sigma: 0.25
+sigma_lin: 0.15
+sigma_yaw: 0.15
+body_height_target_m: 0.45
+base_height_skip_hard_terrain: true
+orientation_rough_scale: 0.25
+lin_vel_z_hard_scale: 0.3
+stumble_force_ratio: 3.0
+stumble_min_force_N: 5.0
+foot_clearance_target_z_body_m: -0.35
+joint_limit_soft_margin_rad: 0.05
+joint_velocity_limit_rad_s: 15.0
+undesired_contact_threshold_N: 5.0
+feet_impact_force_ratio: 1.0
+feet_air_time_target_s: 0.3
+feet_air_time_max_s: 0.5
+feet_air_time_min_command_speed_m_s: 0.1
+feet_air_time_min_command_yaw_rad_s: 0.1
+stand_still_equation: two_term_near_zero_v1
+scales:
+  tracking_lin_vel: 2.0
+  tracking_ang_vel: 1.5
+  lin_vel_z: -2.5
+  ang_vel_xy: -0.075
+  orientation: -2.0
+  torques: -1.2e-05
+  dof_vel: -0.0001
+  dof_acc: -1.25e-06
+  base_height: -40.0
+  joint_power: -5.0e-05
+  foot_clearance: 0.0
+  action_rate: -0.06
+  smoothness: -0.02
+additions:
+  termination: -10.0
+  undesired_contact: -0.5
+  feet_air_time: 0.5
+  foot_slip: -0.1
+  stand_still: -0.5
+  hip_deviation: -0.5
+  rear_swing: 0.05
+  joint_limit: -2.0
+  feet_impact: -0.5
+  feet_stumble: -1.0
+  gait_symmetry: 0.4
+quiet_contact_threshold_N: 1.0
+quiet_yaw_threshold_rad_s: 0.1
+rear_swing:
+  movement_yaw_threshold_rad_s: 0.1
+  target_m: 0.14
+  target_hard_m: 0.2
+  target_flat_m: 0.08
+  leg_weights:
+  - 1.5
+  - 1.5
+  - 1.0
+  - 1.0
+  foot_radius_m: 0.04
+  minimum_swing_s: 0.12
+  maximum_swing_s: 1.0
+  minimum_peak_m: 0.03
+  minimum_stance_s: 0.08
+  movement_threshold: 0.15
+only_positive_rewards: false
+hip_deviation_scales:
+  lateral_threshold_m_s: 0.15
+  yaw_threshold_rad_s: 0.3
+  lateral_or_turn: 0.25
+  rough: 0.5
+  hard: 0.25
+gait_symmetry:
+  contact_threshold_N: 1.0
+  min_command_speed_m_s: 0.15
+  rough: 0.5
+  hard: 0.0
+formulation: state_estimation

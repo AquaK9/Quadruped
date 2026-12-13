@@ -1,0 +1,635 @@
+profile: quadruped_policy_training
+seed: 1
+robot:
+  mjcf: assets/Quadruped_M2.xml
+  joint_order:
+  - BL_hip_joint
+  - BR_hip_joint
+  - FL_hip_joint
+  - FR_hip_joint
+  - BL_thigh_joint
+  - BR_thigh_joint
+  - FL_thigh_joint
+  - FR_thigh_joint
+  - BL_calf_joint
+  - BR_calf_joint
+  - FL_calf_joint
+  - FR_calf_joint
+  stand_q:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.2887
+  - -0.2879
+  - 0.2887
+  - -0.2897
+  - 0.5562
+  - -0.5613
+  - 0.5562
+  - -0.5575
+  crouch_q:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.65
+  - -0.65
+  - 0.65
+  - -0.65
+  - 1.29119458
+  - -1.24878308
+  - 1.26344385
+  - -1.23604218
+  kp:
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  - 250.0
+  kd:
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  - 4.0
+  torque_limit:
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  joint_lower:
+  - -0.7854
+  - -0.7854
+  - -0.7854
+  - -0.7854
+  - -2.0
+  - -2.0
+  - -2.0
+  - -2.0
+  - -0.14870205
+  - -1.30114296
+  - -0.26040312
+  - -1.28840205
+  joint_upper:
+  - 0.7854
+  - 0.7854
+  - 0.7854
+  - 0.7854
+  - 2.0
+  - 2.0
+  - 2.0
+  - 2.0
+  - 1.34355446
+  - 0.11431907
+  - 1.31580372
+  - 0.14870205
+  spawn_height_m: 0.47000000000000003
+  action_scale: 0.25
+  schema: quadruped_hardware_v1
+  root_body_name: base_link
+  verified: true
+  verification_scope: Simulation config checked against M2 URDF, Quadruped Python config and compiled MuJoCo MJCF;
+    real motor data provisional
+  physical_model:
+    armature:
+      BL_hip_joint: 0.01044574473053217
+      BR_hip_joint: 0.008755254559218884
+      FL_hip_joint: 0.18318599462509155
+      FR_hip_joint: 0.18424437940120697
+      BL_thigh_joint: 0.025661615654826164
+      BR_thigh_joint: 0.021795816719532013
+      FL_thigh_joint: 0.17949241399765015
+      FR_thigh_joint: 0.18841350078582764
+      BL_calf_joint: 0.08945734798908234
+      BR_calf_joint: 0.09226228296756744
+      FL_calf_joint: 0.15552282333374023
+      FR_calf_joint: 0.15473411977291107
+    friction:
+      BL_hip_joint: 0.18962432444095612
+      BR_hip_joint: 0.21538324654102325
+      FL_hip_joint: 0.2904704809188843
+      FR_hip_joint: 0.305965393781662
+      BL_thigh_joint: 0.1874643862247467
+      BR_thigh_joint: 0.3578033149242401
+      FL_thigh_joint: 0.2670653760433197
+      FR_thigh_joint: 0.2235216349363327
+      BL_calf_joint: 0.3644559979438782
+      BR_calf_joint: 0.26165926456451416
+      FL_calf_joint: 0.26507920026779175
+      FR_calf_joint: 0.3059982657432556
+    viscous_friction:
+      BL_hip_joint: 3.8202548027038574
+      BR_hip_joint: 3.7581725120544434
+      FL_hip_joint: 3.386420488357544
+      FR_hip_joint: 3.3675174713134766
+      BL_thigh_joint: 3.705676555633545
+      BR_thigh_joint: 3.6431236267089844
+      FL_thigh_joint: 3.2866342067718506
+      FR_thigh_joint: 3.348363161087036
+      BL_calf_joint: 4.202111721038818
+      BR_calf_joint: 4.0753021240234375
+      FL_calf_joint: 4.019464015960693
+      FR_calf_joint: 4.282803058624268
+    saturation_effort: 120.0
+    velocity_limit: 20.9
+    self_collision: true
+    soft_joint_pos_limit_factor: 0.95
+    command_delay_physics_steps:
+    - 0
+    - 3
+control:
+  physics_dt_s: 0.005
+  decimation: 4
+  policy_dt_s: 0.02
+  episode_seconds: 20
+  random_initial_episode_length: true
+  target_filter:
+    enabled: true
+    max_delta_rad_per_policy_step:
+      hip: 0.06
+      thigh: 0.13
+      calf: 0.15
+    ramp_iterations: 300
+    initial_rad_per_policy_step: 0.4
+observation:
+  one_step: 45
+  history_steps: 6
+  critic: 238
+  commands_scale:
+  - 2.0
+  - 2.0
+  - 0.25
+  angular_velocity_scale: 0.25
+  joint_position_scale: 1.0
+  joint_velocity_scale: 0.05
+  linear_velocity_scale: 2.0
+  height_scale: 5.0
+  clip: 100.0
+  noise:
+    enabled: true
+    command: 0.0
+    angular_velocity: 0.05
+    gravity: 0.05
+    joint_position: 0.01
+    joint_velocity: 0.07500000000000001
+    action: 0.0
+    privileged_height: 0.5
+model:
+  actor_hidden:
+  - 512
+  - 256
+  - 128
+  critic_hidden:
+  - 512
+  - 256
+  - 128
+  estimator_encoder_hidden:
+  - 128
+  - 64
+  estimator_target_hidden:
+  - 128
+  - 64
+  latent_dim: 16
+  prototypes: 32
+  action_std_init: 1.0
+  activation: elu
+  sinkhorn_epsilon: 0.05
+  sinkhorn_iterations: 3
+  contrastive_temperature: 3.0
+algorithm:
+  name: state_estimation_ppo
+  num_envs: 2048
+  save_every: 100
+  rollout_steps: 100
+  epochs: 5
+  mini_batches: 4
+  clip_ratio: 0.2
+  gamma: 0.99
+  gae_lambda: 0.95
+  entropy_coef: 0.0005
+  desired_kl: 0.01
+  learning_rate: 0.0001
+  adam_eps: 1.0e-08
+  gradient_clip: 1.0
+  value_loss_coef: 1.0
+  estimator_loss_scale: 1.0
+  swapped_loss_scale: 1.0
+  estimator_gradient_clip: 10.0
+  min_learning_rate: 1.0e-05
+  max_learning_rate: 0.00025
+  schedule: adaptive
+  adaptive_lr_factor: 1.5
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 0.0
+  estimator_learning_rate: 0.0001
+  estimator_adam_eps: 1.0e-08
+commands:
+  terrain_dependent: true
+  hard_terrain_families:
+  - boxy_grid
+  - box_climb_up
+  - box_step_down
+  - stairs_up_t30
+  - stairs_up_t45
+  - stairs_up_t60
+  - stairs_down_t30
+  - stairs_down_t45
+  - stairs_down_t60
+  hard_terrain_max_linear_m_s: 0.7
+  lin_x:
+  - -1.5
+  - 1.5
+  lin_y:
+  - -1.5
+  - 1.5
+  yaw:
+  - -1.5
+  - 1.5
+  resample_time_range_s:
+  - 5.0
+  - 10.0
+  minimum_linear_speed_m_s: 0.15
+  minimum_yaw_speed_rad_s: 0.15
+  speed_band_weights:
+    slow: 0.3
+    medium: 0.4
+    fast: 0.3
+  linear_speed_bands_m_s:
+    slow:
+    - 0.15
+    - 0.45
+    medium:
+    - 0.45
+    - 1.0
+    fast:
+    - 1.0
+    - 1.5
+  yaw_speed_bands_rad_s:
+    slow:
+    - 0.15
+    - 0.45
+    medium:
+    - 0.45
+    - 1.0
+    fast:
+    - 1.0
+    - 1.5
+  mode_weights:
+    stand: 0.2
+    forward: 0.16
+    backward: 0.16
+    left: 0.1
+    right: 0.1
+    yaw: 0.1
+    combined: 0.18
+terrain:
+  mode: curriculum
+  catalog_mode: quadruped_comprehensive_v1
+  sand_physics: rigid_dune_proxy
+  levels: 10
+  columns: 24
+  tile_size_m: 8.0
+  horizontal_scale_m: 0.1
+  vertical_scale_m: 0.005
+  promote_tracking: 0.6
+  demote_tracking: 0.4
+  promote_progress_fraction: 0.6
+  demote_progress_fraction: 0.3
+  minimum_commanded_distance_m: 1.0
+  catalog:
+    flat:
+      kind: MeshPlaneTerrainCfg
+      proportion: 0.125
+    pyramid_up:
+      kind: HfPyramidSlopedTerrainCfg
+      proportion: 0.041666667
+      slope_range:
+      - 0.0
+      - 0.32
+      platform_width: 2.5
+    pyramid_inverted:
+      kind: HfInvertedPyramidSlopedTerrainCfg
+      proportion: 0.041666667
+      slope_range:
+      - 0.0
+      - 0.32
+      platform_width: 2.5
+    boxy_grid:
+      kind: MeshRandomGridTerrainCfg
+      proportion: 0.083333333
+      grid_width: 0.45
+      grid_height_range:
+      - 0.01
+      - 0.25
+      platform_width: 2.0
+    random_rough:
+      kind: HfRandomUniformTerrainCfg
+      proportion: 0.041666667
+      noise_range:
+      - 0.0
+      - 0.1
+      noise_step: 0.005
+      downsampled_scale: 0.2
+      border_width: 0.25
+    mountain_up:
+      kind: HfPyramidSlopedTerrainCfg
+      proportion: 0.083333333
+      slope_range:
+      - 0.0
+      - 0.55
+      platform_width: 3.0
+    mountain_down:
+      kind: HfInvertedPyramidSlopedTerrainCfg
+      proportion: 0.083333333
+      slope_range:
+      - 0.0
+      - 0.55
+      platform_width: 3.0
+    rolling_hills:
+      kind: HfWaveTerrainCfg
+      proportion: 0.041666667
+      amplitude_range:
+      - 0.0
+      - 0.2
+      num_waves: 2
+    sand_dunes_rigid:
+      kind: HfWaveTerrainCfg
+      proportion: 0.041666667
+      amplitude_range:
+      - 0.0
+      - 0.14
+      num_waves: 5
+    box_climb_up:
+      kind: MeshBoxTerrainCfg
+      proportion: 0.083333333
+      box_height_range:
+      - 0.02
+      - 0.33
+      platform_width: 2.5
+      double_box: false
+    box_step_down:
+      kind: MeshPitTerrainCfg
+      proportion: 0.083333333
+      pit_depth_range:
+      - 0.02
+      - 0.33
+      platform_width: 2.5
+      double_pit: false
+    stairs_up_t30:
+      kind: MeshPyramidStairsTerrainCfg
+      proportion: 0.041666667
+      step_height_range:
+      - 0.02
+      - 0.32
+      step_width: 0.3
+      platform_width: 2.0
+      border_width: 0.5
+      holes: false
+    stairs_up_t45:
+      kind: MeshPyramidStairsTerrainCfg
+      proportion: 0.041666667
+      step_height_range:
+      - 0.02
+      - 0.32
+      step_width: 0.45
+      platform_width: 2.0
+      border_width: 0.5
+      holes: false
+    stairs_up_t60:
+      kind: MeshPyramidStairsTerrainCfg
+      proportion: 0.041666667
+      step_height_range:
+      - 0.02
+      - 0.32
+      step_width: 0.6
+      platform_width: 2.0
+      border_width: 0.5
+      holes: false
+    stairs_down_t30:
+      kind: MeshInvertedPyramidStairsTerrainCfg
+      proportion: 0.041666667
+      step_height_range:
+      - 0.02
+      - 0.32
+      step_width: 0.3
+      platform_width: 2.0
+      border_width: 0.5
+      holes: false
+    stairs_down_t45:
+      kind: MeshInvertedPyramidStairsTerrainCfg
+      proportion: 0.041666667
+      step_height_range:
+      - 0.02
+      - 0.32
+      step_width: 0.45
+      platform_width: 2.0
+      border_width: 0.5
+      holes: false
+    stairs_down_t60:
+      kind: MeshInvertedPyramidStairsTerrainCfg
+      proportion: 0.041666667
+      step_height_range:
+      - 0.02
+      - 0.32
+      step_width: 0.6
+      platform_width: 2.0
+      border_width: 0.5
+      holes: false
+  reserved_flat_fraction: 0.2
+  conservative_curriculum: true
+  promotion_success_episodes: 2
+  require_direction_balance: true
+  demote_on_any_termination: false
+  direction_minimum_distance_m: 0.5
+wandb:
+  enabled: false
+  project: quadruped-locomotion
+  entity: null
+  run_name: quadruped_policy_training
+  mode: online
+  group: quadruped_policy_training
+checkpoint:
+  original: null
+  source_sha256: null
+  directory: runs
+  log_directory: runs
+simulation:
+  solver:
+    solver_type: mujoco_warp
+    njmax: 1000
+    nconmax: 300
+    iterations: 100
+    ls_iterations: 50
+    solver: newton
+    integrator: implicitfast
+    use_mujoco_cpu: false
+    disable_contacts: false
+    disable_sensors: false
+    update_data_interval: 1
+    impratio: 1.0
+    cone: pyramidal
+    ccd_iterations: 35
+    enable_multiccd: false
+    ls_parallel: false
+    use_mujoco_contacts: false
+    tolerance: 1.0e-06
+  reset_pose_range:
+    x:
+    - -0.5
+    - 0.5
+    y:
+    - -0.5
+    - 0.5
+    yaw:
+    - -3.14
+    - 3.14
+  reset_velocity_range:
+    x:
+    - -0.5
+    - 0.5
+    y:
+    - -0.5
+    - 0.5
+    z:
+    - -0.5
+    - 0.5
+    roll:
+    - -0.5
+    - 0.5
+    pitch:
+    - -0.5
+    - 0.5
+    yaw:
+    - -0.5
+    - 0.5
+  base_contact_threshold_N: 1.0
+  base_contact_terrain_only: true
+  invalid_ground_termination: true
+  num_substeps: 2
+  use_cuda_graph: true
+domain_randomization:
+  enabled: true
+  profile: quadruped_finetune_dr_v2_20261120
+  friction_range:
+  - 0.4
+  - 1.25
+  terrain_friction: 0.4
+  restitution_range:
+  - 0.0
+  - 0.15
+  base_mass_scale:
+  - 0.9
+  - 1.1
+  base_com_m:
+    x:
+    - -0.04
+    - 0.04
+    y:
+    - -0.03
+    - 0.03
+    z:
+    - -0.02
+    - 0.02
+  individual_link_mass_scale:
+  - 0.9
+  - 1.1
+  individual_link_com_m:
+    x:
+    - -0.01
+    - 0.01
+    y:
+    - -0.01
+    - 0.01
+    z:
+    - -0.01
+    - 0.01
+  payload_mass_offset_kg:
+  - -0.5
+  - 1.5
+  joint_reset_scale:
+  - 0.5
+  - 1.5
+  force_obs_scale: 0.0333
+  external_force:
+    enabled: true
+    x:
+    - -15.0
+    - 15.0
+    y:
+    - -15.0
+    - 15.0
+    z:
+    - -10.0
+    - 10.0
+    zero_probability: 0.5
+    resample_interval_s:
+    - 4.0
+    - 8.0
+  kp_scale:
+  - 0.9
+  - 1.1
+  kd_scale:
+  - 0.8
+  - 1.2
+  motor_strength_scale:
+  - 0.9
+  - 1.1
+  joint_damping_scale:
+  - 0.5
+  - 1.25
+  joint_friction_scale:
+  - 0.5
+  - 1.5
+  joint_armature_scale:
+  - 0.7
+  - 1.3
+  push_velocity_m_s: 0.5
+  push_interval_s:
+  - 10.0
+  - 15.0
+  episode_delay_physics_steps:
+  - 0
+  - 4
+  episode_delay_probability: 0.5
+  observation_bias:
+    gyro_rad_s: 0.02
+    gravity_xy: 0.03
+    joint_position_rad: 0.02
+stand_guard:
+  command_linear_abs_max_m_s: 0.1
+  command_yaw_abs_max_rad_s: 0.1
+  contact_threshold_N: 1.0
+  missing_foot_weight: 0.5
+  hip_velocity_weight: 0.05
+  ramp_s: 0.02
+  nonhip_velocity_weight: 0.02
+  hip_pose_weight: 0.5
+  nonhip_pose_weight: 0.5
+  rough_pose_scale: 0.3
+  base_xy_weight: 1.0
+  base_angular_weight: 0.5
+  base_tilt_weight: 5.0
